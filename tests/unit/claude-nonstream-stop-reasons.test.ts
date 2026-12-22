@@ -1,7 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 
-const { translateNonStreamingResponse } = await import("../../open-sse/handlers/responseTranslator.ts");
+const { translateNonStreamingResponse } =
+  await import("../../open-sse/handlers/responseTranslator.ts");
 const { FORMATS } = await import("../../open-sse/translator/formats.ts");
 
 function claudeBody(stopReason: string) {
@@ -17,7 +18,11 @@ function claudeBody(stopReason: string) {
 }
 
 function openaiFinish(stopReason: string): unknown {
-  const out = translateNonStreamingResponse(claudeBody(stopReason), FORMATS.CLAUDE, FORMATS.OPENAI) as {
+  const out = translateNonStreamingResponse(
+    claudeBody(stopReason),
+    FORMATS.CLAUDE,
+    FORMATS.OPENAI
+  ) as {
     choices?: Array<{ finish_reason?: unknown }>;
   };
   return out.choices?.[0]?.finish_reason;
@@ -25,7 +30,11 @@ function openaiFinish(stopReason: string): unknown {
 
 function geminiFinish(stopReason: string): unknown {
   type GeminiBody = { candidates?: Array<{ finishReason?: unknown }> };
-  const out = translateNonStreamingResponse(claudeBody(stopReason), FORMATS.CLAUDE, FORMATS.GEMINI) as GeminiBody & {
+  const out = translateNonStreamingResponse(
+    claudeBody(stopReason),
+    FORMATS.CLAUDE,
+    FORMATS.GEMINI
+  ) as GeminiBody & {
     response?: GeminiBody;
   };
   return (out.candidates ?? out.response?.candidates)?.[0]?.finishReason;
@@ -37,6 +46,11 @@ test("non-streaming Claude refusal reaches an OpenAI-shaped body as content_filt
 
 test("non-streaming Claude context-window stop reaches an OpenAI-shaped body as length", () => {
   assert.equal(openaiFinish("model_context_window_exceeded"), "length");
+});
+
+test("non-streaming Claude schema enforcement failure is not a clean stop", () => {
+  assert.equal(openaiFinish("schema_enforcement_failed"), "length");
+  assert.equal(geminiFinish("schema_enforcement_failed"), "MAX_TOKENS");
 });
 
 test("non-streaming Claude stop_sequence and pause_turn reach an OpenAI-shaped body as stop", () => {

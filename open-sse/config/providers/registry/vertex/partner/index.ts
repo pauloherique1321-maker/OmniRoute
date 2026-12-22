@@ -22,6 +22,7 @@ export const vertex_partnerProvider: RegistryEntry = {
     { id: "claude-fable-5-2", name: "Claude Fable 5.2", targetFormat: "claude" },
     { id: "claude-fable-5-1", name: "Claude Fable 5.1", targetFormat: "claude" },
     { id: "claude-fable-5", name: "Claude Fable 5", targetFormat: "claude" },
+    { id: "claude-opus-5-6", name: "Claude Opus 5.6", targetFormat: "claude" },
     { id: "claude-opus-5-5", name: "Claude Opus 5.5", targetFormat: "claude" },
     { id: "claude-opus-5", name: "Claude Opus 5", targetFormat: "claude" },
     { id: "claude-sonnet-5", name: "Claude Sonnet 5", targetFormat: "claude" },
