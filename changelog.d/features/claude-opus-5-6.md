@@ -1,0 +1,1 @@
+- **feat(providers):** Claude Opus 5.6 is available on the Anthropic, Claude OAuth, Bedrock and Vertex providers. It is kept out of Fast Mode, and a `schema_enforcement_failed` stop now reaches OpenAI clients as `length` instead of a clean `stop`

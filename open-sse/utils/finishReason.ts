@@ -51,6 +51,9 @@ const CLAUDE_TO_OPENAI_FINISH_REASONS: Record<string, string> = {
   refusal: "content_filter",
   tool_use: "tool_calls",
   model_context_window_exceeded: "length",
+  // Structured output or strict tool input that never matched the schema (Claude Opus 5.6+).
+  // The body can hold cut-off JSON, so the client must see an incomplete turn.
+  schema_enforcement_failed: "length",
 };
 
 // Gemini/Antigravity finish reasons that mean the model ABORTED the turn before

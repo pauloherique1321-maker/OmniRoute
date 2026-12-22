@@ -431,6 +431,8 @@ export function convertStopReason(reason) {
     case "refusal":
       return "content_filter";
     case "model_context_window_exceeded":
+    // Output cut off without matching the schema: incomplete, so never a clean stop.
+    case "schema_enforcement_failed":
       return "length";
     default:
       return "stop";

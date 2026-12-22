@@ -11,6 +11,7 @@ import {
   GPT_6_TERRA_PRICING,
   CLAUDE_FABLE_5_1_PRICING,
   CLAUDE_HAIKU_5_PRICING,
+  CLAUDE_OPUS_5_6_PRICING,
   CLAUDE_OPUS_5_5_PRICING,
   CLAUDE_OPUS_5_PRICING,
   CLAUDE_SONNET_5_PRICING,
@@ -166,6 +167,7 @@ export const DEFAULT_PRICING_OAUTH = {
       reasoning: 50.0,
       cache_creation: 12.5,
     },
+    "claude-opus-5-6": CLAUDE_OPUS_5_6_PRICING,
     "claude-opus-5-5": CLAUDE_OPUS_5_5_PRICING,
     "claude-opus-5": CLAUDE_OPUS_5_PRICING,
     "claude-opus-4-8": {

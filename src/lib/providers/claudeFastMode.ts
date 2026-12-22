@@ -15,6 +15,16 @@ export const CLAUDE_FAST_MODE_DEFAULT_MODELS = [
   "claude-opus-4-6",
 ] as const;
 
+/**
+ * Models without Fast Mode whose id extends a supported one, so the prefix match in
+ * `shouldRequestClaudeFastMode` would catch them ("claude-opus-5" + "-6").
+ */
+const CLAUDE_FAST_MODE_UNSUPPORTED_MODELS = ["claude-opus-5-6"];
+
+function matchesModelId(modelId: string, candidate: string): boolean {
+  return modelId === candidate || modelId.startsWith(`${candidate}-`);
+}
+
 function asRecord(value: unknown): JsonRecord {
   return value && typeof value === "object" && !Array.isArray(value) ? (value as JsonRecord) : {};
 }
@@ -58,6 +68,7 @@ export function getClaudeFastModeSupportedModels(settings: unknown): string[] {
 /**
  * True when the toggle is on AND the model id prefix-matches a supported model.
  * Prefix matching tolerates dated suffixes (e.g. claude-opus-4-8-20260528).
+ * A model without Fast Mode matches only when the operator lists that exact model.
  */
 export function shouldRequestClaudeFastMode(
   settings: unknown,
@@ -66,7 +77,9 @@ export function shouldRequestClaudeFastMode(
   if (!isClaudeFastModeEnabled(settings)) return false;
   if (typeof modelId !== "string" || modelId.length === 0) return false;
   const supported = getClaudeFastModeSupportedModels(settings);
-  return supported.some((m) => modelId === m || modelId.startsWith(`${m}-`));
+  const unsupported = CLAUDE_FAST_MODE_UNSUPPORTED_MODELS.find((m) => matchesModelId(modelId, m));
+  if (unsupported) return supported.includes(unsupported);
+  return supported.some((m) => matchesModelId(modelId, m));
 }
 
 /**
